@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rajshree Mobile | Mobile Sales &amp; Customer Service Professional</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #F5F1EB;
+    --bg-alt: #EFE9E0;
+    --charcoal: #2D2D2D;
+    --charcoal-soft: #5A5652;
+    --gold: #B8956A;
+    --gold-soft: #E4D9C8;
+    --gold-line: #D8C7AE;
+    --max-w: 1080px;
+  }
+
+  *{ margin:0; padding:0; box-sizing:border-box; }
+
+  html{ scroll-behavior: smooth; }
+
+  body{
+    background: var(--bg);
+    color: var(--charcoal);
+    font-family: 'Inter', sans-serif;
+    font-weight: 400;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3{
+    font-family: 'Playfair Display', serif;
+    font-weight: 600;
+    color: var(--charcoal);
+    letter-spacing: 0.2px;
+  }
+
+  a{ color: inherit; text-decoration: none; }
+
+  .wrap{
+    max-width: var(--max-w);
+    margin: 0 auto;
+    padding: 0 32px;
+  }
+
+  /* ---------- NAV ---------- */
+  header.nav{
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: rgba(245, 241, 235, 0.86);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--gold-line);
+  }
+  .nav-inner{
+    max-width: var(--max-w);
+    margin: 0 auto;
+    padding: 16px 32px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .monogram{
+    width: 42px;
+    height: 42px;
+    border: 1px solid var(--gold);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Playfair Display', serif;
+    font-size: 15px;
+    color: var(--gold);
+    letter-spacing: 1px;
+  }
+  .nav-links{
+    display: flex;
+    gap: 34px;
+    font-size: 13px;
+    letter-spacing: 0.9px;
+    text-transform: uppercase;
+    font-weight: 500;
+    color: var(--charcoal-soft);
+  }
+  .nav-links a{ transition: color 0.25s ease; position: relative; }
+  .nav-links a:hover{ color: var(--gold); }
+  .nav-toggle{ display:none; }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    min-height: 92vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    background: linear-gradient(160deg, #FAF7F2 0%, #F5F1EB 45%, #ECE7DE 100%);
+    padding: 120px 32px 80px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before{
+    content: "";
+    position: absolute;
+    width: 480px;
+    height: 480px;
+    border-radius: 50%;
+    border: 1px solid var(--gold-line);
+    top: -180px;
+    right: -180px;
+    opacity: 0.5;
+  }
+  .hero::after{
+    content: "";
+    position: absolute;
+    width: 320px;
+    height: 320px;
+    border-radius: 50%;
+    border: 1px solid var(--gold-line);
+    bottom: -160px;
+    left: -140px;
+    opacity: 0.5;
+  }
+  .hero-content{ position: relative; z-index: 2; max-width: 640px; }
+  .eyebrow{
+    font-size: 12.5px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-weight: 600;
+    margin-bottom: 22px;
+    display: inline-block;
+  }
+  .hero h1{
+    font-size: clamp(42px, 6.5vw, 68px);
+    line-height: 1.08;
+    margin-bottom: 18px;
+  }
+  .hero .tagline{
+    font-size: 18px;
+    color: var(--charcoal-soft);
+    font-weight: 300;
+    letter-spacing: 0.4px;
+    margin-bottom: 40px;
+  }
+  .btn-primary{
+    display: inline-block;
+    background: var(--gold);
+    color: #FAF7F2;
+    padding: 15px 40px;
+    border-radius: 999px;
+    font-size: 13.5px;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    font-weight: 600;
+    border: 1px solid var(--gold);
+    cursor: pointer;
+    transition: all 0.3s ease;
+  }
+  .btn-primary:hover{
+    background: transparent;
+    color: var(--gold);
+    transform: translateY(-2px);
+  }
+
+  /* ---------- SECTION SHELL ---------- */
+  section{ padding: 110px 0; }
+  .section-alt{ background: var(--bg-alt); }
+  .section-head{
+    text-align: center;
+    margin-bottom: 64px;
+  }
+  .section-head .eyebrow{ margin-bottom: 14px; }
+  .section-head h2{ font-size: clamp(30px, 4vw, 40px); }
+  .divider{
+    width: 64px;
+    height: 1px;
+    background: var(--gold-line);
+    margin: 22px auto 0;
+    position: relative;
+  }
+  .divider::after{
+    content: "";
+    position: absolute;
+    width: 6px; height: 6px;
+    background: var(--gold);
+    border-radius: 50%;
+    left: 50%; top: 50%;
+    transform: translate(-50%, -50%);
+  }
+
+  /* fade-in on scroll */
+  .fade-in{
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+  .fade-in.visible{
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ---------- ABOUT ---------- */
+  .about-inner{
+    max-width: 720px;
+    margin: 0 auto;
+    text-align: center;
+  }
+  .about-inner p{
+    font-size: 17px;
+    color: var(--charcoal-soft);
+    font-weight: 300;
+  }
+  .about-stats{
+    display: flex;
+    justify-content: center;
+    gap: 64px;
+    margin-top: 50px;
+    flex-wrap: wrap;
+  }
+  .stat{ text-align: center; }
+  .stat .num{
+    font-family: 'Playfair Display', serif;
+    font-size: 36px;
+    color: var(--gold);
+    font-weight: 600;
+  }
+  .stat .label{
+    font-size: 12px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--charcoal-soft);
+    margin-top: 6px;
+  }
+
+  /* ---------- EXPERIENCE TIMELINE ---------- */
+  .timeline{
+    max-width: 720px;
+    margin: 0 auto;
+    position: relative;
+    padding-left: 40px;
+    border-left: 1px solid var(--gold-line);
+  }
+  .tl-item{
+    position: relative;
+    padding-bottom: 52px;
+  }
+  .tl-item:last-child{ padding-bottom: 0; }
+  .tl-item::before{
+    content: "";
+    position: absolute;
+    left: -45px;
+    top: 4px;
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    background: var(--gold);
+    border: 3px solid var(--bg);
+    box-shadow: 0 0 0 1px var(--gold);
+  }
+  .tl-period{
+    font-size: 12px;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-weight: 600;
+    margin-bottom: 8px;
+  }
+  .tl-item h3{ font-size: 21px; margin-bottom: 8px; }
+  .tl-item p{
+    color: var(--charcoal-soft);
+    font-size: 15px;
+    font-weight: 300;
+    max-width: 560px;
+  }
+
+  /* ---------- SKILLS ---------- */
+  .skills-grid{
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 14px;
+    max-width: 780px;
+    margin: 0 auto;
+  }
+  .pill{
+    padding: 12px 24px;
+    border: 1px solid var(--gold-line);
+    border-radius: 999px;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--charcoal);
+    background: var(--bg);
+    transition: all 0.3s ease;
+  }
+  .pill:hover{
+    border-color: var(--gold);
+    background: var(--gold-soft);
+    transform: translateY(-2px);
+  }
+
+  /* ---------- EDUCATION ---------- */
+  .edu-card{
+    max-width: 560px;
+    margin: 0 auto;
+    background: var(--bg);
+    border: 1px solid var(--gold-line);
+    border-radius: 14px;
+    padding: 40px 44px;
+    text-align: center;
+  }
+  .edu-card .tl-period{ justify-content:center; }
+  .edu-card h3{ font-size: 22px; margin-bottom: 6px; }
+  .edu-card p{ color: var(--charcoal-soft); font-size: 14.5px; font-weight: 300; }
+
+  /* ---------- CONTACT ---------- */
+  .contact-grid{
+    display: grid;
+    grid-template-columns: 1fr 1.15fr;
+    gap: 64px;
+    max-width: 920px;
+    margin: 0 auto;
+  }
+  .contact-info h3{ font-size: 24px; margin-bottom: 16px; }
+  .contact-info > p{
+    color: var(--charcoal-soft);
+    font-weight: 300;
+    margin-bottom: 34px;
+    font-size: 15px;
+  }
+  .contact-line{
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 16px 0;
+    border-bottom: 1px solid var(--gold-line);
+    transition: color 0.25s ease;
+  }
+  .contact-line:hover{ color: var(--gold); }
+  .contact-line .ic{
+    width: 34px; height: 34px;
+    border: 1px solid var(--gold-line);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    color: var(--gold);
+    font-size: 14px;
+  }
+  .contact-line .txt small{
+    display: block;
+    font-size: 11px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--charcoal-soft);
+    margin-bottom: 2px;
+  }
+  .contact-line .txt span{ font-size: 15px; font-weight: 500; }
+
+  form{
+    background: var(--bg);
+    border: 1px solid var(--gold-line);
+    border-radius: 18px;
+    padding: 40px;
+  }
+  .field{ margin-bottom: 20px; }
+  .field label{
+    display: block;
+    font-size: 12px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--charcoal-soft);
+    margin-bottom: 8px;
+    font-weight: 500;
+  }
+  .field input, .field textarea{
+    width: 100%;
+    padding: 13px 18px;
+    border: 1px solid var(--gold-line);
+    border-radius: 12px;
+    background: #FBF9F6;
+    font-family: 'Inter', sans-serif;
+    font-size: 14.5px;
+    color: var(--charcoal);
+    outline: none;
+    transition: border-color 0.25s ease;
+  }
+  .field textarea{ resize: vertical; min-height: 100px; }
+  .field input:focus, .field textarea:focus{ border-color: var(--gold); }
+  .btn-submit{
+    width: 100%;
+    background: var(--gold);
+    color: #FAF7F2;
+    border: none;
+    padding: 15px;
+    border-radius: 999px;
+    font-size: 13.5px;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    font-weight: 600;
+    cursor: pointer;
+    transition: opacity 0.3s ease;
+  }
+  .btn-submit:hover{ opacity: 0.88; }
+  .form-note{
+    font-size: 12.5px;
+    color: var(--charcoal-soft);
+    margin-top: 14px;
+    text-align: center;
+  }
+
+  /* ---------- FOOTER ---------- */
+  footer{
+    text-align: center;
+    padding: 36px 0;
+    font-size: 12.5px;
+    letter-spacing: 0.6px;
+    color: var(--charcoal-soft);
+    border-top: 1px solid var(--gold-line);
+  }
+  footer .gold{ color: var(--gold); }
+
+  /* ---------- RESPONSIVE ---------- */
+  @media (max-width: 780px){
+    .nav-links{ display: none; }
+    .contact-grid{ grid-template-columns: 1fr; gap: 44px; }
+    .about-stats{ gap: 40px; }
+    section{ padding: 80px 0; }
+    .hero{ padding: 110px 24px 60px; }
+    .wrap{ padding: 0 22px; }
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{ transition: none !important; animation: none !important; }
+    .fade-in{ opacity: 1; transform: none; }
+  }
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="nav-inner">
+    <div class="monogram">RM</div>
+    <nav class="nav-links">
+      <a href="#about">About</a>
+      <a href="#experience">Experience</a>
+      <a href="#skills">Skills</a>
+      <a href="#education">Education</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-content">
+    <span class="eyebrow">Mobile Sales &amp; Customer Service</span>
+    <h1>Rajshree Mobile</h1>
+    <p class="tagline">Dedicated to customer service — matching every customer with the right product, every time.</p>
+    <a href="#contact" class="btn-primary">Let's Connect</a>
+  </div>
+</section>
+
+<section id="about">
+  <div class="wrap">
+    <div class="section-head fade-in">
+      <span class="eyebrow">About Me</span>
+      <h2>A Results-Driven Sales Professional</h2>
+      <div class="divider"></div>
+    </div>
+    <div class="about-inner fade-in">
+      <p>A results-driven mobile sales professional with 6 years of experience in mobile shop relationship management. Skilled at understanding customer needs and matching them with the right products — combining strong product knowledge with a genuine focus on customer service, from the first hello to the final billing.</p>
+      <div class="about-stats">
+        <div class="stat">
+          <div class="num">6+</div>
+          <div class="label">Years Experience</div>
+        </div>
+        <div class="stat">
+          <div class="num">25</div>
+          <div class="label">Years Old</div>
+        </div>
+        <div class="stat">
+          <div class="num">8</div>
+          <div class="label">Core Skills</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="experience" class="section-alt">
+  <div class="wrap">
+    <div class="section-head fade-in">
+      <span class="eyebrow">Experience</span>
+      <h2>Where I've Made an Impact</h2>
+      <div class="divider"></div>
+    </div>
+    <div class="timeline">
+      <div class="tl-item fade-in">
+        <div class="tl-period">2018 — Present</div>
+        <h3>Mobile Sales &amp; Customer Service Professional</h3>
+        <p>Six years of hands-on experience in mobile shop relationship management — handling customer dealing, cash and billing, inventory, and accessories sales while consistently meeting sales targets through product comparison and honest guidance.</p>
+      </div>
+      <div class="tl-item fade-in">
+        <div class="tl-period">Ongoing</div>
+        <h3>Customer Relationship &amp; Product Guidance</h3>
+        <p>Built lasting relationships with repeat customers by understanding their needs, offering clear product comparisons, and providing basic troubleshooting support after every sale.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <div class="section-head fade-in">
+      <span class="eyebrow">Skills</span>
+      <h2>What I Bring to the Counter</h2>
+      <div class="divider"></div>
+    </div>
+    <div class="skills-grid fade-in">
+      <span class="pill">Customer Dealing</span>
+      <span class="pill">Cash &amp; Billing Handling</span>
+      <span class="pill">Negotiation Skills</span>
+      <span class="pill">Inventory Management</span>
+      <span class="pill">Accessories Sales</span>
+      <span class="pill">Product Comparison</span>
+      <span class="pill">Target Achievement</span>
+      <span class="pill">Basic Troubleshooting</span>
+    </div>
+  </div>
+</section>
+
+<section id="education" class="section-alt">
+  <div class="wrap">
+    <div class="section-head fade-in">
+      <span class="eyebrow">Education</span>
+      <h2>Academic Background</h2>
+      <div class="divider"></div>
+    </div>
+    <div class="edu-card fade-in">
+      <div class="tl-period">2024</div>
+      <h3>Graduation</h3>
+      <p>Completed Bachelor's Degree, 2024</p>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap">
+    <div class="section-head fade-in">
+      <span class="eyebrow">Contact</span>
+      <h2>Let's Connect</h2>
+      <div class="divider"></div>
+    </div>
+    <div class="contact-grid">
+      <div class="contact-info fade-in">
+        <h3>Get in Touch</h3>
+        <p>Looking for the right mobile device or need expert guidance? Reach out — I'm here to help you find exactly what fits your needs.</p>
+
+        <a href="tel:+919314234113" class="contact-line">
+          <span class="ic">&#9742;</span>
+          <span class="txt"><small>Phone</small><span>+91 93142 34113</span></span>
+        </a>
+        <a href="mailto:Rajshreenokha2003@gmail.com" class="contact-line">
+          <span class="ic">&#9993;</span>
+          <span class="txt"><small>Email</small><span>Rajshreenokha2003@gmail.com</span></span>
+        </a>
+        <div class="contact-line" style="cursor:default;">
+          <span class="ic">&#9679;</span>
+          <span class="txt"><small>Location</small><span>Near SBI Bank</span></span>
+        </div>
+      </div>
+
+      <form class="fade-in" onsubmit="event.preventDefault(); this.reset(); document.getElementById('formMsg').style.display='block';">
+        <div class="field">
+          <label for="name">Name</label>
+          <input type="text" id="name" placeholder="Your name" required>
+        </div>
+        <div class="field">
+          <label for="phone">Phone</label>
+          <input type="tel" id="phone" placeholder="Your phone number" required>
+        </div>
+        <div class="field">
+          <label for="message">Message</label>
+          <textarea id="message" placeholder="How can I help you?" required></textarea>
+        </div>
+        <button type="submit" class="btn-submit">Send Message</button>
+        <p class="form-note" id="formMsg" style="display:none;">Thank you — your message has been noted.</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span class="gold">Rajshree Mobile</span> &nbsp;·&nbsp; Mobile Sales &amp; Customer Service Professional
+</footer>
+
+<script>
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting){
+        entry.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.15 });
+
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
